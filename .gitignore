@@ -1,0 +1,27 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+# Generated backend config and secrets: never commit
+*.tfbackend
+*.auto.tfvars
+secrets.*
+.env
+# Keep the lock file: it pins provider versions
+!.terraform.lock.hcl
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+backend.hcl
+tfplan
+*.tfvars
