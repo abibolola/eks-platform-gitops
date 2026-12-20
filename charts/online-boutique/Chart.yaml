@@ -1,0 +1,6 @@
+apiVersion: v2
+name: online-boutique
+description: Reusable Helm chart for Online Boutique microservices
+type: application
+version: 0.1.0
+appVersion: "v0.10.7"

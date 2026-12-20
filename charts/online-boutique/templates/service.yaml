@@ -1,0 +1,17 @@
+{{- range $name, $svc := .Values.services }}
+{{- if and $svc.enabled $svc.service }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $svc.service.name | default $name }}
+  labels:
+    {{- include "online-boutique.labels" (dict "svcName" $name "Release" $.Release) | nindent 4 }}
+spec:
+  type: {{ $svc.service.type | default "ClusterIP" }}
+  selector:
+    {{- include "online-boutique.selectorLabels" (dict "svcName" $name) | nindent 4 }}
+  ports:
+    {{- toYaml $svc.service.ports | nindent 4 }}
+{{- end }}
+{{- end }}

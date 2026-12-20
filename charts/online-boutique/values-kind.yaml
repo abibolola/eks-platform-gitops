@@ -1,0 +1,56 @@
+global:
+  defaultTag: "v0.10.7"
+
+services:
+  productcatalogservice:
+    enabled: true
+    digest: ""
+    resources:
+      requests:
+        cpu: 50m
+        memory: 64Mi
+      limits:
+        cpu: 150m
+        memory: 128Mi
+
+  frontend:
+    enabled: true
+    digest: ""
+    resources:
+      requests:
+        cpu: 50m
+        memory: 64Mi
+      limits:
+        cpu: 150m
+        memory: 128Mi
+
+  redis-cart:
+    enabled: true
+    digest: ""
+    resources:
+      requests:
+        cpu: 50m
+        memory: 128Mi
+      limits:
+        cpu: 100m
+        memory: 256Mi
+
+  # Enable these in values.yaml + here once you expand M1/M4
+  adservice:
+    enabled: false
+  shippingservice:
+    enabled: false
+  checkoutservice:
+    enabled: false
+  currencyservice:
+    enabled: false
+  emailservice:
+    enabled: false
+  recommendationservice:
+    enabled: false
+  cartservice:
+    enabled: false
+  paymentservice:
+    enabled: false
+  loadgenerator:
+    enabled: false
