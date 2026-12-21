@@ -27,21 +27,21 @@ services:
         memory: 256Mi
 
   # Enable these in values.yaml + here once you expand M1/M4
-  adservice:
-    enabled: false
-  shippingservice:
-    enabled: false
-  checkoutservice:
-    enabled: false
-  currencyservice:
-    enabled: false
-  emailservice:
-    enabled: false
-  recommendationservice:
-    enabled: false
-  cartservice:
-    enabled: false
-  paymentservice:
-    enabled: false
+  # adservice:
+  #   enabled: false
+  # shippingservice:
+  #   enabled: false
+  # checkoutservice:
+  #   enabled: false
+  # currencyservice:
+  #   enabled: false
+  # emailservice:
+  #   enabled: false
+  # recommendationservice:
+  #   enabled: false
+  # cartservice:
+  #   enabled: false
+  # paymentservice:
+  #   enabled: false
   loadgenerator:
     enabled: false
