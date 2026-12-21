@@ -1,0 +1,14 @@
+services:
+  productcatalogservice:
+    image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice
+
+  frontend:
+    # Swap to your ECR repo URL once CI pushes frontend images, e.g.:
+    # image: <account_id>.dkr.ecr.ap-southeast-2.amazonaws.com/online-boutique/frontend
+    image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend
+    env:
+      # # ENV_PLATFORM: One of: local, gcp, aws, azure, onprem, alibaba
+      # # When not set, defaults to "local" unless running in GKE, otherwies auto-sets to gcp
+      ENV_PLATFORM: "aws"
+
+  

@@ -1,10 +1,5 @@
-global:
-  defaultTag: "v0.10.7"
-
-services:
+sservices:
   productcatalogservice:
-    enabled: true
-    digest: ""
     resources:
       requests:
         cpu: 50m
@@ -14,8 +9,6 @@ services:
         memory: 128Mi
 
   frontend:
-    enabled: true
-    digest: ""
     resources:
       requests:
         cpu: 50m
@@ -25,8 +18,6 @@ services:
         memory: 128Mi
 
   redis-cart:
-    enabled: true
-    digest: ""
     resources:
       requests:
         cpu: 50m

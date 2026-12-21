@@ -44,7 +44,10 @@ spec:
           {{- end }}
           {{- with $svc.env }}
           env:
-            {{- toYaml . | nindent 12 }}
+            {{- range $k, $v := . }}
+            - name: {{ $k }}
+              value: {{ $v | quote }}
+            {{- end }}
           {{- end }}
           {{- with $svc.volumeMounts }}
           volumeMounts:

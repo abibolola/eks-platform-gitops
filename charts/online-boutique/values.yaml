@@ -22,10 +22,8 @@ services:
     ports:
       - containerPort: 3550
     env:
-      - name: PORT
-        value: "3550"
-      - name: DISABLE_PROFILER
-        value: "1"
+      PORT: "3550"
+      DISABLE_PROFILER: "1"
     resources:
       requests:
         cpu: 100m
@@ -55,26 +53,16 @@ services:
     ports:
       - containerPort: 8080
     env:
-      - name: PORT
-        value: "8080"
-      - name: PRODUCT_CATALOG_SERVICE_ADDR
-        value: "productcatalogservice:3550"
-      - name: CURRENCY_SERVICE_ADDR
-        value: "currencyservice:7000"
-      - name: CART_SERVICE_ADDR
-        value: "cartservice:7070"
-      - name: RECOMMENDATION_SERVICE_ADDR
-        value: "recommendationservice:8080"
-      - name: SHIPPING_SERVICE_ADDR
-        value: "shippingservice:50051"
-      - name: CHECKOUT_SERVICE_ADDR
-        value: "checkoutservice:5050"
-      - name: AD_SERVICE_ADDR
-        value: "adservice:9555"
-      - name: SHOPPING_ASSISTANT_SERVICE_ADDR
-        value: "shoppingassistantservice:80"
-      - name: ENABLE_PROFILER
-        value: "0"
+      PORT: "8080"
+      PRODUCT_CATALOG_SERVICE_ADDR: "productcatalogservice:3550"
+      CURRENCY_SERVICE_ADDR: "currencyservice:7000"
+      CART_SERVICE_ADDR: "cartservice:7070"
+      RECOMMENDATION_SERVICE_ADDR: "recommendationservice:8080"
+      SHIPPING_SERVICE_ADDR: "shippingservice:50051"
+      CHECKOUT_SERVICE_ADDR: "checkoutservice:5050"
+      AD_SERVICE_ADDR: "adservice:9555"
+      SHOPPING_ASSISTANT_SERVICE_ADDR: "shoppingassistantservice:80"
+      ENABLE_PROFILER: "0"
     resources:
       requests:
         cpu: 100m
@@ -108,7 +96,8 @@ services:
   redis-cart:
     enabled: true
     containerName: redis
-    image: redis:alpine
+    image: redis
+    tag: "alpine"
     serviceAccount:
       create: false
     ports:
@@ -141,3 +130,309 @@ services:
         - name: tcp-redis
           port: 6379
           targetPort: 6379
+
+  adservice:
+    enabled: true
+    image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/adservice
+    digest: ""
+    terminationGracePeriodSeconds: 5
+    ports:
+      - containerPort: 9555
+    env:
+      PORT: "9555"
+    resources:
+      requests:
+        cpu: 200m
+        memory: 180Mi
+      limits:
+        cpu: 300m
+        memory: 300Mi
+    readinessProbe:
+      initialDelaySeconds: 20
+      periodSeconds: 15
+      grpc:
+        port: 9555
+    livenessProbe:
+      initialDelaySeconds: 20
+      periodSeconds: 15
+      grpc:
+        port: 9555
+    service:
+      type: ClusterIP
+      ports:
+        - name: grpc
+          port: 9555
+          targetPort: 9555
+
+  shippingservice:
+    enabled: true
+    image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/shippingservice
+    digest: ""
+    ports:
+      - containerPort: 50051
+    env:
+      PORT: "50051"
+      DISABLE_PROFILER: "1"
+    resources:
+      requests:
+        cpu: 100m
+        memory: 64Mi
+      limits:
+        cpu: 200m
+        memory: 128Mi
+    readinessProbe:
+      periodSeconds: 5
+      grpc:
+        port: 50051
+    livenessProbe:
+      grpc:
+        port: 50051
+    service:
+      type: ClusterIP
+      ports:
+        - name: grpc
+          port: 50051
+          targetPort: 50051
+
+  checkoutservice:
+    enabled: true
+    image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/checkoutservice
+    digest: ""
+    ports:
+      - containerPort: 5050
+    env:
+      PORT: "5050"
+      PRODUCT_CATALOG_SERVICE_ADDR: "productcatalogservice:3550"
+      SHIPPING_SERVICE_ADDR: "shippingservice:50051"
+      PAYMENT_SERVICE_ADDR: "paymentservice:50051"
+      EMAIL_SERVICE_ADDR: "emailservice:5000"
+      CURRENCY_SERVICE_ADDR: "currencyservice:7000"
+      CART_SERVICE_ADDR: "cartservice:7070"
+    resources:
+      requests:
+        cpu: 100m
+        memory: 64Mi
+      limits:
+        cpu: 200m
+        memory: 128Mi
+    readinessProbe:
+      grpc:
+        port: 5050
+    livenessProbe:
+      grpc:
+        port: 5050
+    service:
+      type: ClusterIP
+      ports:
+        - name: grpc
+          port: 5050
+          targetPort: 5050
+
+  currencyservice:
+    enabled: true
+    image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice
+    digest: ""
+    terminationGracePeriodSeconds: 5
+    ports:
+      - name: grpc
+        containerPort: 7000
+    env:
+      PORT: "7000"
+      DISABLE_PROFILER: "1"
+    resources:
+      requests:
+        cpu: 100m
+        memory: 64Mi
+      limits:
+        cpu: 200m
+        memory: 128Mi
+    readinessProbe:
+      grpc:
+        port: 7000
+    livenessProbe:
+      grpc:
+        port: 7000
+    service:
+      type: ClusterIP
+      ports:
+        - name: grpc
+          port: 7000
+          targetPort: 7000
+
+  emailservice:
+    enabled: true
+    image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice
+    digest: ""
+    terminationGracePeriodSeconds: 5
+    ports:
+      - containerPort: 8080
+    env:
+      PORT: "8080"
+      DISABLE_PROFILER: "1"
+    resources:
+      requests:
+        cpu: 100m
+        memory: 64Mi
+      limits:
+        cpu: 200m
+        memory: 128Mi
+    readinessProbe:
+      periodSeconds: 5
+      grpc:
+        port: 8080
+    livenessProbe:
+      periodSeconds: 5
+      grpc:
+        port: 8080
+    service:
+      type: ClusterIP
+      ports:
+        - name: grpc
+          port: 5000
+          targetPort: 8080
+
+  recommendationservice:
+    enabled: true
+    image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/recommendationservice
+    digest: ""
+    terminationGracePeriodSeconds: 5
+    ports:
+      - containerPort: 8080
+    env:
+      PORT: "8080"
+      PRODUCT_CATALOG_SERVICE_ADDR: "productcatalogservice:3550"
+      DISABLE_PROFILER: "1"
+    resources:
+      requests:
+        cpu: 100m
+        memory: 220Mi
+      limits:
+        cpu: 200m
+        memory: 450Mi
+    readinessProbe:
+      periodSeconds: 5
+      grpc:
+        port: 8080
+    livenessProbe:
+      periodSeconds: 5
+      grpc:
+        port: 8080
+    service:
+      type: ClusterIP
+      ports:
+        - name: grpc
+          port: 8080
+          targetPort: 8080
+
+  cartservice:
+    enabled: true
+    image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice
+    digest: ""
+    terminationGracePeriodSeconds: 5
+    ports:
+      - containerPort: 7070
+    env:
+      REDIS_ADDR: "redis-cart:6379"
+    resources:
+      requests:
+        cpu: 200m
+        memory: 64Mi
+      limits:
+        cpu: 300m
+        memory: 128Mi
+    readinessProbe:
+      initialDelaySeconds: 15
+      grpc:
+        port: 7070
+    livenessProbe:
+      initialDelaySeconds: 15
+      periodSeconds: 10
+      grpc:
+        port: 7070
+    service:
+      type: ClusterIP
+      ports:
+        - name: grpc
+          port: 7070
+          targetPort: 7070
+
+  paymentservice:
+    enabled: true
+    image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/paymentservice
+    digest: ""
+    terminationGracePeriodSeconds: 5
+    ports:
+      - containerPort: 50051
+    env:
+      PORT: "50051"
+      DISABLE_PROFILER: "1"
+    resources:
+      requests:
+        cpu: 100m
+        memory: 64Mi
+      limits:
+        cpu: 200m
+        memory: 128Mi
+    readinessProbe:
+      grpc:
+        port: 50051
+    livenessProbe:
+      grpc:
+        port: 50051
+    service:
+      type: ClusterIP
+      ports:
+        - name: grpc
+          port: 50051
+          targetPort: 50051
+
+  loadgenerator:
+    enabled: true
+    containerName: main
+    image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/loadgenerator
+    digest: ""
+    terminationGracePeriodSeconds: 5
+    podAnnotations:
+      sidecar.istio.io/rewriteAppHTTPProbers: "true"
+    initContainers:
+      - name: frontend-check
+        image: busybox:1.38.0@sha256:dc2d74b28e4cf8984fa52af1f39bc7c3d9c73760b41a74d629f5d11b1ab28616
+        command:
+          - /bin/sh
+          - -exc
+          - |
+            MAX_RETRIES=12
+            RETRY_INTERVAL=10
+            for i in $(seq 1 $MAX_RETRIES); do
+              echo "Attempt $i: Pinging frontend: ${FRONTEND_ADDR}..."
+              STATUSCODE=$(wget --server-response http://${FRONTEND_ADDR} 2>&1 | awk '/^  HTTP/{print $2}')
+              if [ "$STATUSCODE" -eq 200 ]; then
+                echo "Frontend is reachable."
+                exit 0
+              fi
+              echo "Error: Could not reach frontend - Status code: ${STATUSCODE}"
+              sleep $RETRY_INTERVAL
+            done
+            echo "Failed to reach frontend after $MAX_RETRIES attempts."
+            exit 1
+        env:
+          - name: FRONTEND_ADDR
+            value: "frontend:80"
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
+          privileged: false
+          readOnlyRootFilesystem: true
+    env:
+      FRONTEND_ADDR: "frontend:80"
+      USERS: "10"
+      RATE: "1"
+    resources:
+      requests:
+        cpu: 300m
+        memory: 256Mi
+      limits:
+        cpu: 500m
+        memory: 512Mi
