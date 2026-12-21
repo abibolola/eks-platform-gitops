@@ -97,12 +97,11 @@ services:
     enabled: true
     containerName: redis
     image: redis
-    tag: "alpine"
+    digest: "sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2"
     serviceAccount:
       create: false
     ports:
       - containerPort: 6379
-    env: []
     volumeMounts:
       - mountPath: /data
         name: redis-data
@@ -134,7 +133,7 @@ services:
   adservice:
     enabled: true
     image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/adservice
-    digest: ""
+    digest: "sha256:7b26b5ea1a6472ca62b3c20c6f6ac12dd1fbcf18ba596a2c174982bcccdfc0c8"
     terminationGracePeriodSeconds: 5
     ports:
       - containerPort: 9555
@@ -167,7 +166,7 @@ services:
   shippingservice:
     enabled: true
     image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/shippingservice
-    digest: ""
+    digest: "sha256:3984397422ef1b45bd8a7c6736f935f4b6a41a1724ea39f9563b26733ed633e4"
     ports:
       - containerPort: 50051
     env:
@@ -197,7 +196,7 @@ services:
   checkoutservice:
     enabled: true
     image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/checkoutservice
-    digest: ""
+    digest: "sha256:f0e72ff7b438dd2e8776fb142d5132cfa5ba02c523466f1491270c576412d33f"
     ports:
       - containerPort: 5050
     env:
@@ -231,7 +230,7 @@ services:
   currencyservice:
     enabled: true
     image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice
-    digest: ""
+    digest: "sha256:c581681bbf9abec8563e520aac3f3dbe3e7498853b6eb263193bc80c87e42f74"
     terminationGracePeriodSeconds: 5
     ports:
       - name: grpc
@@ -262,7 +261,7 @@ services:
   emailservice:
     enabled: true
     image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice
-    digest: ""
+    digest: "sha256:1142813191b50f7e74bd1d8957d3b272496e9648b745d2c9914752b94356eade"
     terminationGracePeriodSeconds: 5
     ports:
       - containerPort: 8080
@@ -294,7 +293,7 @@ services:
   recommendationservice:
     enabled: true
     image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/recommendationservice
-    digest: ""
+    digest: "sha256:69291992f5511e9199d08c24a3ceb6470b39461933304fbdad1c7ddfc7358fd9"
     terminationGracePeriodSeconds: 5
     ports:
       - containerPort: 8080
@@ -327,7 +326,7 @@ services:
   cartservice:
     enabled: true
     image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice
-    digest: ""
+    digest: "sha256:e5310c2aa45732e351c55c88051700d958dc7ed2693e66405fc6c70cf080109e"
     terminationGracePeriodSeconds: 5
     ports:
       - containerPort: 7070
@@ -359,7 +358,7 @@ services:
   paymentservice:
     enabled: true
     image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/paymentservice
-    digest: ""
+    digest: "sha256:e1ff27c553f7e0c31f4a10f1950ec0ee34cd41d77dd819b1fcfa139273891602"
     terminationGracePeriodSeconds: 5
     ports:
       - containerPort: 50051
@@ -390,7 +389,7 @@ services:
     enabled: true
     containerName: main
     image: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/loadgenerator
-    digest: ""
+    digest: "sha256:f86f07c0da48bc00e7843e060b6811b56b1ad8a184d3962f5e80e15f42370cc8"
     terminationGracePeriodSeconds: 5
     podAnnotations:
       sidecar.istio.io/rewriteAppHTTPProbers: "true"
