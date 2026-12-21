@@ -1,4 +1,4 @@
-sservices:
+services:
   productcatalogservice:
     resources:
       requests:
