@@ -1,0 +1,29 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: online-boutique
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io   # deleting the app deletes its resources
+spec:
+  project: default
+  sources:
+    - repoURL: git@github.com:abibolola/eks-platform-gitops.git   # must match the secret URL exactly
+      targetRevision: main
+      path: charts/online-boutique
+      helm:
+        releaseName: ob
+        valueFiles:
+          - $values/apps/online-boutique/values-kind.yaml
+    - repoURL: git@github.com:abibolola/eks-platform-gitops.git
+      targetRevision: main
+      ref: values                                # this is what "$values" points to
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: online-boutique
+  syncPolicy:
+    automated:
+      prune: true      # remove from git → removed from cluster
+      selfHeal: true   # change by hand → reverted
+    syncOptions:
+      - CreateNamespace=true
