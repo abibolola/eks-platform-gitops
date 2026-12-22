@@ -16,7 +16,7 @@ services:
       limits:
         cpu: 150m
         memory: 128Mi
-      replicas: 2
+    replicas: 2
 
   redis-cart:
     resources:
