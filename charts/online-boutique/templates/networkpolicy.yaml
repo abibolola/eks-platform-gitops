@@ -1,0 +1,28 @@
+{{- range $name, $svc := .Values.services }}
+{{- if and $svc.enabled $svc.allowFrom }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ $name }}-ingress
+  labels:
+    {{- include "online-boutique.labels" (dict "svcName" $name "Release" $.Release) | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "online-boutique.selectorLabels" (dict "svcName" $name) | nindent 6 }}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        {{- range $svc.allowFrom }}
+        - podSelector:
+            matchLabels:
+              app: {{ . }}
+        {{- end }}
+      ports:
+        {{- range $svc.ports }}
+        - protocol: TCP
+          port: {{ .containerPort }}
+        {{- end }}
+{{- end }}
+{{- end }}

@@ -251,6 +251,7 @@ services:
     livenessProbe:
       grpc:
         port: 7000
+    allowFrom: [frontend, checkoutservice]
     service:
       type: ClusterIP
       ports:
