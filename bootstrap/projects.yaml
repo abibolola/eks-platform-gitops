@@ -1,0 +1,56 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: online-boutique
+  namespace: argocd                # projects always live here
+spec:
+  description: The shop
+  sourceRepos:                     # SOURCE: which repo
+    - git@github.com:abibolola/eks-platform-gitops.git
+  destinations:                    # DESTINATION: which cluster + namespace
+    - server: https://kubernetes.default.svc
+      namespace: online-boutique
+  clusterResourceWhitelist:        # cluster-wide objects allowed
+    - group: ""
+      kind: Namespace
+  namespaceResourceWhitelist:      # objects allowed inside the namespace
+    - group: apps
+      kind: Deployment
+    - group: ""
+      kind: Service
+    - group: ""
+      kind: ServiceAccount
+    - group: networking.k8s.io
+      kind: NetworkPolicy
+
+  ---
+
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: online-boutique
+  namespace: argocd                # projects always live here
+spec:
+  description: root-kind
+  sourceRepos:                     # SOURCE: which repo
+    - git@github.com:abibolola/eks-platform-gitops.git
+  destinations:                    # DESTINATION: which cluster + namespace
+    - server: https://kubernetes.default.svc
+      namespace: argocd
+  namespaceResourceWhitelist:      # objects allowed inside the namespace
+    - group: argoproj.io
+      kind: Application
+
+---
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: online-boutique
+  namespace: argocd                # projects always live here
+spec:
+  description: default
+  sourceRepos: []                    # SOURCE: which repo
+  destinations: []                   # DESTINATION: which cluster + namespace
+  namespaceResourceWhitelist:      # objects allowed inside the namespace
+    - group: argoproj.io
+      kind: Application
