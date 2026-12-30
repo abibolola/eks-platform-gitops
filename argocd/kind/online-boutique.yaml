@@ -6,7 +6,7 @@ metadata:
   finalizers:
     - resources-finalizer.argocd.argoproj.io   # deleting the app deletes its resources
 spec:
-  project: default
+  project: online-boutique
   sources:
     - repoURL: git@github.com:abibolola/eks-platform-gitops.git   # must match the secret URL exactly
       targetRevision: main
