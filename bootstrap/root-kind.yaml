@@ -4,7 +4,7 @@ metadata:
   name: root-kind
   namespace: argocd
 spec:
-  project: default
+  project: bootstrap
   source:
     repoURL: git@github.com:abibolola/eks-platform-gitops.git
     targetRevision: main

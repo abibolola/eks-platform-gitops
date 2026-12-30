@@ -1,0 +1,9 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: default
+  namespace: argocd                # projects always live here
+spec:
+  description: default
+  sourceRepos: []                    # SOURCE: which repo
+  destinations: []                   # DESTINATION: which cluster + namespace
