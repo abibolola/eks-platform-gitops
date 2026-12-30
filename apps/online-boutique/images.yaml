@@ -2,4 +2,4 @@
 services:
   frontend:
     image: 216989093454.dkr.ecr.ap-southeast-2.amazonaws.com/online-boutique/frontend
-    digest: "sha256:576589cf5b1302465b5bfe1d6fae8e231d92f144be283b9755e594e0e18d2af9"
+    digest: "sha256:d23447dd9f4512cb5c7869d3fa0e94aab4a53bc14217959999276ef7acf3ded4"
